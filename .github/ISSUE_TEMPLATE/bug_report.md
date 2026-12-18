@@ -1,0 +1,1 @@
+---\nname: Bug report\nabout: Site breaks or ad slips through\n---\n\nSite URL:\nWhat happened:\nExpected:\n
