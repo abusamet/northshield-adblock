@@ -1,0 +1,24 @@
+{
+  "_comment": "Safari Web Extension (macOS/iOS/iPadOS): converted to an Xcode app project — see docs/safari-xcode.md. Background uses non-persistent scripts (service workers are limited in Safari), declarativeNetRequestFeedback is unsupported and dropped, DNR support is a subset so cosmetic filtering carries more of the load. notifications/webNavigation behaviour differs; code feature-detects via src/lib/compat.js.",
+  "background": {
+    "service_worker": null,
+    "persistent": false,
+    "scripts": [
+      "src/lib/compat.js",
+      "src/lib/filter-parser.js",
+      "src/lib/storage.js",
+      "src/lib/site-lists.js",
+      "src/lib/heuristics.js",
+      "src/lib/popup-guard.js",
+      "src/background.js"
+    ]
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "webNavigation"
+  ]
+}
