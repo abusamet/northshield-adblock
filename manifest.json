@@ -1,0 +1,92 @@
+{
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "NorthShield Adblock"
+  },
+  "author": "Abu Samet Ibna Haque",
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "commands": {
+    "pick-element": {
+      "description": "Pick an element to hide (zapper mode)",
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      }
+    },
+    "toggle-site": {
+      "description": "Toggle NorthShield on the current site",
+      "suggested_key": {
+        "default": "Alt+Shift+N",
+        "mac": "Alt+Shift+N"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "all_frames": false,
+      "js": [
+        "src/lib/filter-parser.js",
+        "src/lib/cosmetic.js",
+        "src/lib/tracking-params.js",
+        "src/lib/heuristics.js",
+        "src/lib/storage.js",
+        "src/lib/site-lists.js",
+        "src/lib/popup-guard.js",
+        "src/content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "enabled": true,
+        "id": "ads",
+        "path": "rules/ads.json"
+      },
+      {
+        "enabled": true,
+        "id": "trackers",
+        "path": "rules/trackers.json"
+      }
+    ]
+  },
+  "description": "Fast, private ad & tracker blocker by Abu Samet Ibna Haque \u2014 DNR rules, cosmetic filtering, popup guard, Bangla/English.",
+  "homepage_url": "https://github.com/abusamet/northshield-adblock",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "manifest_version": 3,
+  "name": "NorthShield Adblock",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "options_page": "src/options.html",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "notifications",
+    "webNavigation"
+  ],
+  "version": "0.1.0",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "src/page-guard.js"
+      ]
+    }
+  ]
+}

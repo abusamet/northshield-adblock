@@ -1,0 +1,1 @@
+# Code of Conduct\n\nBe kind, be honest, no spam.\n

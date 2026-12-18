@@ -1,0 +1,1 @@
+# Contributing\n\nFork, branch, `npm test`, PR. Original filter domains only — do not paste EasyList or other copied lists.\n

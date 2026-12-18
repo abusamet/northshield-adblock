@@ -1,0 +1,1 @@
+# Changelog\n\n## 0.1.0 — 2026-12-19\n- Initial release: DNR rulesets, cosmetic filtering, popup guard, element picker, site include/exclude + profiles, subscriptions, stats dashboard, EN/BN navy/gold UI.\n

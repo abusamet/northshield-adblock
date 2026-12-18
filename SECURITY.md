@@ -1,0 +1,1 @@
+# Security\n\nReport issues privately to the maintainer. NorthShield makes no network calls except user-added filter subscriptions.\n
