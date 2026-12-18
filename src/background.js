@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Abu Samet Ibna Haque
 'use strict';
-importScripts('lib/filter-parser.js', 'lib/storage.js', 'lib/site-lists.js',
-  'lib/heuristics.js', 'lib/popup-guard.js');
+// Chromium: service worker loads libs via importScripts. Firefox/Safari:
+// background.scripts in the manifest already loaded them (see builds/).
+if (typeof importScripts === 'function') {
+  importScripts('lib/compat.js', 'lib/filter-parser.js', 'lib/storage.js',
+    'lib/site-lists.js', 'lib/heuristics.js', 'lib/popup-guard.js');
+}
 
 async function getSettings() {
   const sync = await chrome.storage.sync.get('settings');
