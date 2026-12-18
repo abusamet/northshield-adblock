@@ -1,0 +1,6 @@
+! NorthShield custom filter examples
+||ads.example.com^
+||tracker.example.net^$third-party,script
+@@||good.example.com^
+news.example.com##.sponsored-box
+##.sticky-ad-banner

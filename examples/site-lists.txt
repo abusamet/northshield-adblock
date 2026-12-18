@@ -1,0 +1,7 @@
+# NorthShield site lists
+# Include
+*.news.example
+# Exclude
+bank.example.com
+# Profiles
+*.news.example: strict=on,cookie=on
