@@ -1,0 +1,38 @@
+{
+  "_comment": "Firefox MV3: no service-worker background (event page via background.scripts), gecko id required for AMO, declarativeNetRequestFeedback/onRuleMatchedDebug not delivered so the permission is dropped. DNR static+dynamic rules are supported (FF 113+); storage.session needs FF 115+. Blocking webRequest exists on Firefox but NorthShield stays on DNR for one codebase — see docs/browsers.md.",
+  "background": {
+    "service_worker": null,
+    "scripts": [
+      "src/lib/compat.js",
+      "src/lib/filter-parser.js",
+      "src/lib/storage.js",
+      "src/lib/site-lists.js",
+      "src/lib/heuristics.js",
+      "src/lib/popup-guard.js",
+      "src/background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "id": "northshield-adblock@abusamet.github.io",
+      "strict_min_version": "115.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "notifications",
+    "webNavigation"
+  ]
+}
