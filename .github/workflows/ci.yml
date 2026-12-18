@@ -13,4 +13,6 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm run check
+      - run: npm run build
+      - run: ls -lh dist/
       - run: python3 -c "import json; json.load(open('manifest.json')); json.load(open('rules/ads.json')); json.load(open('rules/trackers.json')); print('json ok')"
