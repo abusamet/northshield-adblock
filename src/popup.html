@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NorthShield Adblock</title>
+<link rel="stylesheet" href="ui.css">
+<style>body{width:340px}</style></head>
+<body>
+<header class="brand">
+  <img class="logo" src="../assets/logo.svg" alt="">
+  <div><h1>North<span class="gold">Shield</span></h1><p id="tagline">Ads &amp; trackers, blocked.</p></div>
+</header>
+
+<section class="card glass">
+  <div class="power-wrap">
+    <button id="power" class="power" title="Toggle on this site">⏻</button>
+    <div id="powerStatus" class="power-status">Protected</div>
+    <div id="site" class="site">—</div>
+  </div>
+</section>
+
+<section class="stats" style="margin:0 16px">
+  <div class="stat glass"><b id="statHere">0</b><span id="lblHere">Blocked here</span></div>
+  <div class="stat glass"><b id="statTotal">0</b><span id="lblTotal">Total blocked</span></div>
+  <div class="stat glass"><b id="statPopups">0</b><span id="lblPopups">Popups</span></div>
+</section>
+
+<section class="card glass">
+  <div class="btn-grid">
+    <button id="btnWhitelist" class="btn btn-gold">Whitelist this site</button>
+    <button id="btnPick" class="btn btn-primary">Pick element to hide</button>
+    <button id="btnInclude" class="btn btn-ghost">Add to include list</button>
+    <button id="btnExclude" class="btn btn-ghost">Exclude this site</button>
+  </div>
+  <div class="row"><label id="lblAllowPopups">Allow popups here</label>
+    <span class="switch"><input type="checkbox" id="allowPopups"><i></i></span></div>
+  <div class="row"><label id="lblStrict">Strict mode</label>
+    <span class="switch"><input type="checkbox" id="strict"><i></i></span></div>
+  <div class="row"><label id="lblPopupBlocker">Popup blocker</label>
+    <span class="switch"><input type="checkbox" id="popupBlocker"><i></i></span></div>
+  <div class="row"><label id="lblDark">Dark mode</label>
+    <span class="switch"><input type="checkbox" id="dark"><i></i></span></div>
+  <div class="row"><label>EN / বাংলা</label>
+    <span class="switch"><input type="checkbox" id="langBn"><i></i></span></div>
+</section>
+
+<section class="card glass" style="text-align:center">
+  <button id="btnOptions" class="btn btn-primary" style="width:100%">All settings</button>
+</section>
+<footer>NorthShield by Abu Samet Ibna Haque · MIT</footer>
+<script src="lib/storage.js"></script>
+<script src="lib/site-lists.js"></script>
+<script src="lib/i18n.js"></script>
+<script src="popup.js"></script>
+</body></html>

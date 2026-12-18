@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NorthShield Adblock — Settings</title>
+<link rel="stylesheet" href="ui.css">
+<style>body{max-width:860px;margin:0 auto;padding-bottom:30px}</style></head>
+<body>
+<header class="brand">
+  <img class="logo" src="../assets/logo.svg" alt="">
+  <div><h1>North<span class="gold">Shield</span> Settings</h1>
+  <p>Ads &amp; trackers, blocked. Settings sync via your Chrome profile.</p></div>
+</header>
+
+<section class="card glass"><h2>Statistics</h2>
+  <div class="stats">
+    <div class="stat glass"><b id="statTotal">0</b><span>Total blocked</span></div>
+    <div class="stat glass"><b id="statCosmetic">0</b><span>Elements hidden</span></div>
+    <div class="stat glass"><b id="statPopups">0</b><span>Popups blocked</span></div>
+  </div>
+  <div id="chart" class="chart" title="Blocked per day (last 14 days)"></div>
+  <p class="muted" id="topDomains"></p>
+  <button id="btnClearStats" class="btn btn-ghost">Clear statistics</button>
+</section>
+
+<section class="card glass"><h2>Protection</h2>
+  <div class="row"><label>Ad ruleset<small>Curated ad-network domains</small></label>
+    <span class="switch"><input type="checkbox" id="rulesetAds"><i></i></span></div>
+  <div class="row"><label>Tracker ruleset<small>Analytics &amp; fingerprinting domains</small></label>
+    <span class="switch"><input type="checkbox" id="rulesetTrackers"><i></i></span></div>
+  <div class="row"><label>Cosmetic filtering<small>Hide leftover ad containers</small></label>
+    <span class="switch"><input type="checkbox" id="cosmetic"><i></i></span></div>
+  <div class="row"><label>Social-widget blocker<small>Like/share/comment widgets</small></label>
+    <span class="switch"><input type="checkbox" id="social"><i></i></span></div>
+  <div class="row"><label>Cookie-consent auto-reject<small>Clicks “reject / only necessary” for you</small></label>
+    <span class="switch"><input type="checkbox" id="cookie"><i></i></span></div>
+  <div class="row"><label>Anti-adblock wall helper<small>Cosmetic dismiss of “disable your adblocker” walls</small></label>
+    <span class="switch"><input type="checkbox" id="antiAdblock"><i></i></span></div>
+  <div class="row"><label>Strip tracking parameters<small>utm_*, fbclid, gclid … from the address bar</small></label>
+    <span class="switch"><input type="checkbox" id="stripParams"><i></i></span></div>
+  <div class="row"><label>Popup / popunder blocker<small>window.open guard + ad-redirector chain blocker</small></label>
+    <span class="switch"><input type="checkbox" id="popupBlocker"><i></i></span></div>
+  <div class="row"><label>Notify when a popup is blocked</label>
+    <span class="switch"><input type="checkbox" id="popupNotify"><i></i></span></div>
+  <div class="row"><label>Performance mode<small>Tight dynamic-rule budget for low-end devices</small></label>
+    <span class="switch"><input type="checkbox" id="perf"><i></i></span></div>
+  <div class="row"><label>Dark mode</label>
+    <span class="switch"><input type="checkbox" id="dark"><i></i></span></div>
+  <div class="row"><label>Language / ভাষা</label>
+    <select id="language" style="width:auto"><option value="en">English</option><option value="bn">বাংলা</option></select></div>
+</section>
+
+<section class="card glass"><h2>Site include / exclude</h2>
+  <div class="row"><label>Mode<small>Include-only: block only on included sites. Exclude always wins.</small></label>
+    <select id="siteMode" style="width:auto">
+      <option value="all">Block on all sites</option>
+      <option value="include-only">Include-only</option>
+    </select></div>
+  <p class="muted">Wildcard patterns: <code>example.com</code> (site + subdomains),
+    <code>*.example.com</code> (subdomains only), <code>=example.com</code> (exact).</p>
+  <label class="muted">Include list (one pattern per line)</label>
+  <textarea id="includeSites" placeholder="news.example.com&#10;*.video.example"></textarea>
+  <label class="muted">Exclude / whitelist (never block)</label>
+  <textarea id="excludeSites" placeholder="bank.example.com"></textarea>
+  <label class="muted">Per-site profiles — <code>pattern: cosmetic=off,social=on,strict=on,popup=off,cookie=on</code></label>
+  <textarea id="siteProfiles" placeholder="*.news.example: strict=on,cookie=on"></textarea>
+  <div class="btn-grid" style="margin-top:10px">
+    <button id="btnSaveSites" class="btn btn-gold">Save site lists</button>
+    <button id="btnExportSites" class="btn btn-ghost">Export lists (.txt)</button>
+    <button id="btnImportSites" class="btn btn-ghost">Import lists (.txt)</button>
+    <input type="file" id="fileSites" accept=".txt" hidden>
+  </div>
+</section>
+
+<section class="card glass"><h2>Custom filters (ABP-style subset)</h2>
+  <p class="muted"><code>||ads.example.com^</code> · <code>@@||good.example.com^</code> ·
+    <code>example.com##.ad-box</code> · <code>||tracker.example^$third-party,script</code></p>
+  <textarea id="customFilters" placeholder="||ads.example.com^&#10;example.com##.sponsored"></textarea>
+  <p class="muted" id="customStatus"></p>
+  <button id="btnSaveCustom" class="btn btn-gold">Save custom filters</button>
+</section>
+
+<section class="card glass"><h2>Filter-list subscriptions</h2>
+  <p class="muted">Add a filter-list URL (ABP syntax). NorthShield fetches it only
+    with your permission and caches it locally.</p>
+  <div style="display:flex;gap:9px"><input type="url" id="subUrl" placeholder="https://example.com/filters.txt">
+  <button id="btnAddSub" class="btn btn-primary">Add &amp; fetch</button></div>
+  <div id="subList"></div>
+</section>
+
+<section class="card glass"><h2>Backup</h2>
+  <div class="btn-grid">
+    <button id="btnExport" class="btn btn-ghost">Export settings (JSON)</button>
+    <button id="btnImport" class="btn btn-ghost">Import settings (JSON)</button>
+    <input type="file" id="fileImport" accept=".json" hidden>
+  </div>
+  <p class="muted" id="backupStatus"></p>
+</section>
+
+<footer>NorthShield by Abu Samet Ibna Haque · MIT · No data leaves your browser
+  except filter lists you add.</footer>
+<script src="lib/storage.js"></script>
+<script src="lib/site-lists.js"></script>
+<script src="lib/filter-parser.js"></script>
+<script src="lib/i18n.js"></script>
+<script src="options.js"></script>
+</body></html>
