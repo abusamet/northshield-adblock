@@ -1,0 +1,4 @@
+{
+  "_comment": "Chromium family: Chrome, Edge, Brave, Opera, Vivaldi, Arc. Base manifest is already Chromium MV3 (service-worker background, full DNR + feedback). Overlay only pins the minimum version.",
+  "minimum_chrome_version": "116"
+}
