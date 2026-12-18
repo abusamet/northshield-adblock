@@ -27,6 +27,7 @@
     {
       "all_frames": false,
       "js": [
+        "src/lib/compat.js",
         "src/lib/filter-parser.js",
         "src/lib/cosmetic.js",
         "src/lib/tracking-params.js",
@@ -56,7 +57,7 @@
       }
     ]
   },
-  "description": "Fast, private ad & tracker blocker by Abu Samet Ibna Haque \u2014 DNR rules, cosmetic filtering, popup guard, Bangla/English.",
+  "description": "Fast, private ad & tracker blocker by Abu Samet Ibna Haque — Chromium, Firefox & Safari. DNR rules, cosmetic filtering, popup guard, Bangla/English.",
   "homepage_url": "https://github.com/abusamet/northshield-adblock",
   "host_permissions": [
     "<all_urls>"
@@ -78,7 +79,7 @@
     "notifications",
     "webNavigation"
   ],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "web_accessible_resources": [
     {
       "matches": [

@@ -2,9 +2,9 @@
 
 # NorthShield Adblock
 
-**A fast, private Manifest V3 ad & tracker blocker for Chrome — with a beautiful navy/gold interface, popup/popunder guard, element picker, and Bangla/English UI.** By **Abu Samet Ibna Haque**.
+**A fast, private Manifest V3 ad & tracker blocker for every browser — Chrome, Edge, Brave, Opera, Vivaldi, Arc, Firefox and Safari — with a beautiful navy/gold interface, popup/popunder guard, element picker, and Bangla/English UI.** By **Abu Samet Ibna Haque**.
 
-![License](https://img.shields.io/badge/license-MIT-c9a227) ![Manifest](https://img.shields.io/badge/Manifest-V3-0a1f44) ![Tests](https://img.shields.io/badge/tests-30%20passing-1a9e6b) ![PRs](https://img.shields.io/badge/PRs-welcome-c9a227)
+![License](https://img.shields.io/badge/license-MIT-c9a227) ![Manifest](https://img.shields.io/badge/Manifest-V3-0a1f44) ![Tests](https://img.shields.io/badge/tests-40%20passing-1a9e6b) ![PRs](https://img.shields.io/badge/PRs-welcome-c9a227)
 
 ## Why this exists
 MV3 changed ad blocking: no more blocking webRequest, everything runs on `declarativeNetRequest`. NorthShield is a clean, original, fully-owned implementation — curated blocklists written for this project (no copied EasyList), honest limits, and every feature tested.
@@ -29,20 +29,27 @@ MV3 changed ad blocking: no more blocking webRequest, everything runs on `declar
 ## Architecture
 <p align="center"><img src="assets/architecture.svg" alt="Architecture" width="100%"></p>
 
-## Install (load unpacked)
-1. Download/clone this repo.
-2. Open `chrome://extensions`, enable **Developer mode**.
-3. **Load unpacked** → select this folder.
-4. Pin NorthShield, open any site, tap the shield.
+## Install — all browsers
+Download the zip for your browser from
+[GitHub Releases](https://github.com/abusamet/northshield-adblock/releases)
+(`chromium.zip` for Chrome/Edge/Brave/Opera/Vivaldi/Arc, `firefox.zip` /
+`firefox.xpi`, `safari.zip` for Xcode conversion), then follow
+**[INSTALL.md](INSTALL.md)** — step-by-step per browser.
+Feature matrix + honest per-browser limits: [docs/browsers.md](docs/browsers.md) ·
+Safari/Xcode: [docs/safari-xcode.md](docs/safari-xcode.md).
+
+Quick Chromium load-unpacked: unzip `chromium.zip` → `chrome://extensions` →
+**Developer mode** → **Load unpacked** → select the unzipped folder → pin the shield.
 
 ## Develop & test
 ```bash
-npm test        # 30 node unit tests
+npm test        # 40 node unit tests (features + cross-browser builds)
 npm run check   # syntax-check extension scripts
+npm run build   # dist/chromium.zip, dist/firefox.zip (+.xpi), dist/safari.zip
 ```
 
-## Chrome Web Store
-See [docs/publishing.md](docs/publishing.md) — packaging, listing copy, permission justifications, privacy policy.
+## Publishing
+See [docs/publishing.md](docs/publishing.md) — Chrome Web Store packaging, listing copy, permission justifications, privacy policy. Firefox ships the same archive to AMO for signing (`dist/firefox.xpi`); Safari goes through Xcode ([docs/safari-xcode.md](docs/safari-xcode.md)).
 
 ## Honest limitations
 - **MV3 DNR caps**: Chrome guarantees 30,000 static rules; dynamic/session rules are capped lower and shared. NorthShield budgets dynamic rules (performance mode tightens it) — giant filter lists get trimmed, not silently broken.
@@ -55,7 +62,7 @@ See [docs/publishing.md](docs/publishing.md) — packaging, listing copy, permis
 No analytics, no telemetry, nothing leaves your browser except filter lists you explicitly add. See [docs/privacy.md](docs/privacy.md).
 
 ## Roadmap
-- Firefox (MV3) build · per-site cosmetic rule editor UI · scheduled subscription refresh · icon badge themes
+- Per-site cosmetic rule editor UI · scheduled subscription refresh · icon badge themes · store listings (Chrome/Edge/AMO/App Store)
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Filter suggestions welcome — original domains only, no copied lists.
